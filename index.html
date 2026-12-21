@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CYT_clothing — Customize Your T Shirt | Premium DTF Streetwear</title>
+  <meta name="description" content="Design custom streetwear t shirts with high-definition Direct-to-Film (DTF) heat-press printing. Heavyweight cotton, 42 cm back prints, zero minimum order, shipping across India." />
+  <meta name="theme-color" content="#09090b" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CYT_clothing" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:title" content="CYT_clothing — Customize Your T Shirt | Premium DTF Streetwear" />
+  <meta property="og:description" content="Upload your artwork or pick an original streetwear drop, preview Front/Back/Chest in real time, and order directly on WhatsApp." />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="CYT_clothing — Custom DTF T Shirt Studio" />
+  <meta name="twitter:description" content="Heavyweight cotton custom t shirts with crack-resistant 42 cm DTF prints. Zero minimum order." />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090b'/%3E%3Cpath d='M28 19c0-7 8-7 8-1 0 4-4 5-4 8v3m0-1L12 43c-3 2-1 6 3 6h34c4 0 6-4 3-6L32 28' fill='none' stroke='%23d4ff00' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <!-- Optional Google Fonts (graceful offline fallback defined in styles.css) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Local Static Production Stylesheet (zero runtime Tailwind compiler) -->
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
+
+  <!-- ==================== 1. NAVIGATION BAR ==================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand-link">
+        <div class="brand-logo-box">
+          <svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg" aria-label="CYT Logo">
+            <g fill="none" stroke="#181b1e" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M97 34 C97 14 123 14 123 30 C123 42 110 44 110 54 L110 60" stroke-width="9" />
+              <path d="M110 58 L91 70 M110 58 L129 70" stroke-width="10" />
+              <path d="M36 96 L18 106 C10 111 13 121 24 121 L52 121" stroke-width="10" />
+              <path d="M184 96 L202 106 C210 111 207 121 196 121 L168 121" stroke-width="10" />
+              <path d="M77 77 L50 93 C36 101 44 121 66 121 L136 121" stroke-width="11" />
+              <path d="M89 72 L110 100 L131 72 M110 100 L110 114" stroke-width="11" />
+              <path d="M142 74 L173 91 M156 82 L156 121" stroke-width="11" />
+            </g>
+            <g stroke="#ffffff" stroke-width="2.2">
+              <line x1="87" y1="67" x2="94" y2="75" />
+              <line x1="133" y1="67" x2="126" y2="75" />
+              <line x1="74" y1="73" x2="82" y2="85" />
+              <line x1="146" y1="73" x2="138" y2="85" />
+              <line x1="33" y1="90" x2="40" y2="104" />
+              <line x1="187" y1="90" x2="180" y2="104" />
+              <line x1="144" y1="115" x2="144" y2="127" />
+              <line x1="168" y1="115" x2="168" y2="127" />
+            </g>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">CYT<span>_clothing</span></span>
+          <span class="brand-tagline">Customize Your T Shirt</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="#home">Home</a>
+        <a href="#customize">Customize</a>
+        <a href="#collections">Logo T Shirts</a>
+        <a href="#pricing">Pricing &amp; Quality</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#customize" class="btn-studio-nav">
+          <span data-icon="sparkles" data-icon-class="icon-sm text-accent"></span>
+          Studio
+        </a>
+        <button id="openCartBtn" type="button" aria-label="Open shopping cart" class="btn-cart-nav">
+          <span data-icon="shopping-bag"></span>
+          <span class="cart-label-text">Cart</span>
+          <span id="cartCountBadge" class="cart-badge">0</span>
+        </button>
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileMenu" class="mobile-menu-btn">
+          <span data-icon="menu" data-icon-class="icon-md"></span>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobileMenu" class="mobile-menu hidden" aria-label="Mobile navigation">
+      <a href="#home">Home</a>
+      <a href="#customize">Customize</a>
+      <a href="#collections">Logo T Shirts</a>
+      <a href="#pricing">Pricing &amp; Quality</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="mainContent">
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section id="home" class="hero-section bg-grid section-border">
+      <div class="hero-glow-left" aria-hidden="true"></div>
+      <div class="hero-glow-right" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            HIGH-DEFINITION DTF HEAT-PRESS • 42 CM BACK PRINTS
+          </div>
+          <h1 class="hero-title">
+            Wear Your <span class="text-gradient">Vision.</span>
+          </h1>
+          <p class="hero-subtitle">
+            Design custom streetwear t shirts engineered with ultra-vibrant Direct-to-Film (DTF) printing. Heavyweight cotton, crack-resistant 42 cm full back prints, zero minimum order.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#customize" class="btn-primary">
+              <span data-icon="sparkles" data-icon-class="icon-md"></span>
+              Start Customizing
+            </a>
+            <a href="#collections" class="btn-secondary">
+              Logo T Shirts
+              <span data-icon="arrow-down-right" data-icon-class="text-accent"></span>
+            </a>
+          </div>
+          <div class="hero-specs">
+            <div>
+              <div class="spec-value">₹380<small>–₹650</small></div>
+              <div class="spec-label">Transparent Pricing</div>
+            </div>
+            <div>
+              <div class="spec-value accent">42 cm</div>
+              <div class="spec-label">Size L Back Print</div>
+            </div>
+            <div>
+              <div class="spec-value">50+</div>
+              <div class="spec-label">Wash Durability</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Original Featured Drops Carousel (synced with Gallery below) -->
+        <div>
+          <div id="heroCarouselCard" class="hero-card" role="region" aria-roledescription="carousel" aria-label="Featured CYT original drops">
+            <div class="hero-card-top">
+              <span id="heroSlideTag" class="hero-tag-pill">DROP // 01 OF 05</span>
+              <div class="hero-card-controls">
+                <span class="hero-pop-label">ORIGINAL DROPS</span>
+                <button id="heroPauseBtn" type="button" class="carousel-pause-btn" aria-label="Pause auto-sliding" aria-pressed="false"></button>
+              </div>
+            </div>
+
+            <div class="carousel-viewport bg-grid">
+              <div id="heroSliderTrack" class="carousel-track">
+                <!-- Populated dynamically from featured GALLERY_ITEMS -->
+              </div>
+
+              <button id="heroPrevBtn" type="button" aria-label="Previous drop" class="carousel-arrow prev">
+                <span data-icon="chevron-left"></span>
+              </button>
+              <button id="heroNextBtn" type="button" aria-label="Next drop" class="carousel-arrow next">
+                <span data-icon="chevron-right"></span>
+              </button>
+
+              <div class="hero-caption-bar" aria-live="polite">
+                <span id="heroSlideTitle" class="hero-caption-title">CYT Glitch Unit • Size L</span>
+                <span id="heroSlideMeta" class="hero-caption-meta">42 cm • ₹530</span>
+              </div>
+            </div>
+
+            <div class="hero-dots-row">
+              <div id="heroSliderDots" class="hero-dots"></div>
+              <button id="heroCustomizeBtn" type="button" class="hero-customize-link">
+                Customize this drop
+                <span data-icon="chevron-right" data-icon-class="icon-sm"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. INTERACTIVE CUSTOM STUDIO ==================== -->
+    <section id="customize" class="section section-border">
+      <div class="container">
+        <div class="section-header-split">
+          <div>
+            <span class="section-eyebrow">Interactive Studio</span>
+            <h2 class="section-title">Customize Your T Shirt</h2>
+            <p class="section-desc">Upload your artwork or pick an original preset, customize Front, Back &amp; Chest zones independently, and export your mockup PNG.</p>
+          </div>
+          <div class="info-chip">
+            <span data-icon="ruler" data-icon-class="text-accent"></span>
+            <span>Size L Back Print: <strong>42 cm Standard</strong></span>
+          </div>
+        </div>
+
+        <div class="studio-grid">
+          <!-- LEFT: Live Preview -->
+          <div class="studio-preview-col">
+            <div class="panel-card">
+              <div class="studio-topbar">
+                <div class="view-tabs" role="group" aria-label="Print zone view">
+                  <button id="viewTab-front" type="button" class="view-tab" aria-pressed="false">
+                    Front
+                    <span class="view-tab-dot" aria-hidden="true"></span>
+                  </button>
+                  <button id="viewTab-back" type="button" class="view-tab active" aria-pressed="true">
+                    Back
+                    <span class="view-tab-dot" aria-hidden="true"></span>
+                  </button>
+                  <button id="viewTab-chest" type="button" class="view-tab" aria-pressed="false">
+                    Chest
+                    <span class="view-tab-dot" aria-hidden="true"></span>
+                  </button>
+                </div>
+
+                <div class="studio-topbar-actions">
+                  <span id="previewBadge" class="preview-badge">Back • 42 cm Print</span>
+                  <button id="exportMockupBtn" type="button" class="icon-btn" title="Download mockup PNG">
+                    <span data-icon="download" data-icon-class="icon-sm"></span>
+                    PNG
+                  </button>
+                  <button id="resetViewBtn" type="button" class="icon-btn" title="Reset active view design" aria-label="Reset active view">
+                    <span data-icon="rotate-ccw" data-icon-class="icon-sm"></span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="mockup-stage bg-grid">
+                <div class="fabric-texture" aria-hidden="true"></div>
+
+                <div class="tee-stage-wrap">
+                  <svg id="teeSvg" viewBox="0 0 400 420" class="tee-svg" aria-label="Live t shirt mockup preview">
+                    <defs>
+                      <filter id="clothShadow" x="-10%" y="-10%" width="120%" height="120%">
+                        <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000" flood-opacity="0.45" />
+                      </filter>
+                      <clipPath id="teeBodyClip" clipPathUnits="objectBoundingBox">
+                        <path id="teeClipPath" transform="scale(0.0025, 0.00238095238)"
+                          d="M115,38 L52,72 L10,148 L72,186 L96,144 L96,386 Q200,400 304,386 L304,144 L328,186 L390,148 L348,72 L285,38 Q200,66 115,38 Z" />
+                      </clipPath>
+                      <clipPath id="shirtOnlyClip" clipPathUnits="objectBoundingBox">
+                        <path transform="scale(0.0025, 0.00238095238)"
+                          d="M115,38 L52,72 L10,148 L72,186 L96,144 L96,386 Q200,400 304,386 L304,144 L328,186 L390,148 L348,72 L285,38 Q200,66 115,38 Z" />
+                      </clipPath>
+                    </defs>
+                    <path id="teeBodyPath"
+                      d="M115,38 L52,72 L10,148 L72,186 L96,144 L96,386 Q200,400 304,386 L304,144 L328,186 L390,148 L348,72 L285,38 Q200,66 115,38 Z"
+                      fill="#121215" stroke="#27272a" stroke-width="2" filter="url(#clothShadow)" />
+                    <path id="teeCollarPath" d="M138,44 Q200,66 262,44" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="3" stroke-linecap="round" />
+                    <path id="teeNeckHole" d="M140,42 Q200,92 260,42 Q200,56 140,42 Z" fill="rgba(0,0,0,0.35)" class="hidden" />
+                    <path id="teeLeftSeam" d="M112,48 L96,144" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="1.5" />
+                    <path id="teeRightSeam" d="M288,48 L304,144" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="1.5" />
+                  </svg>
+
+                  <div id="printZone" class="print-zone">
+                    <span id="zoneLabel" class="zone-label">42 cm</span>
+                    <div id="artworkWrapper" class="artwork-wrapper"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="summary-strip">
+                <div class="summary-items">
+                  <span>Color: <strong id="summaryColor">Black</strong></span>
+                  <span>Size: <strong id="summarySize">L</strong></span>
+                  <span>Placement: <strong id="summaryPlacement">Large / Back Print</strong></span>
+                </div>
+                <span id="summaryPrintDim" class="summary-dim">Back Print: 42 cm</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: Controls Panel -->
+          <div class="panel-card controls-stack">
+            <!-- 1. Color -->
+            <div>
+              <div class="control-label">
+                <span>1. T Shirt Color</span>
+                <strong id="selectedColorName">Black</strong>
+              </div>
+              <div id="colorSwatches" class="swatch-grid"></div>
+            </div>
+
+            <!-- 2. Size -->
+            <div>
+              <div class="control-label">
+                <span>2. Size</span>
+                <a href="#size-guide">size guide</a>
+              </div>
+              <div id="sizeButtons" class="size-grid"></div>
+              <p class="hint-box">
+                <span data-icon="info" data-icon-class="icon-sm text-accent"></span>
+                <span>Optimized for crisp <strong>42 cm wide back prints</strong> on Size L. Other sizes scale proportionally (S: 38 cm, M: 40 cm, XL: 44 cm, XXL: 45 cm).</span>
+              </p>
+            </div>
+
+            <!-- 3. Print Placement -->
+            <div>
+              <div class="control-label"><span>3. Print Placement</span></div>
+              <div id="placementButtons" class="placement-grid"></div>
+            </div>
+
+            <!-- 4. Upload & Original Presets (hidden when Blank / No Print is selected) -->
+            <div id="designControlsSection" class="control-section-divider">
+              <div class="control-label"><span>4. Upload Graphic or Pick Preset</span></div>
+              <label id="uploadDropzone" class="upload-zone">
+                <div class="upload-zone-title">
+                  <span data-icon="upload-cloud" data-icon-class="icon-md"></span>
+                  <span>Upload PNG / JPG / WebP Image</span>
+                </div>
+                <span class="upload-zone-sub">1 image per side (Front, Back, Chest) • max 10 MB</span>
+                <input id="imageUploadInput" type="file" accept="image/png,image/jpeg,image/webp" class="sr-only" />
+              </label>
+
+              <div id="layersList" class="layers-list"></div>
+
+              <button id="sendImageWaBtn" type="button" class="btn-whatsapp btn-full" style="margin-top:0.65rem;padding:0.7rem 1rem;font-size:0.84rem">
+                <span data-icon="message-circle" data-icon-class="icon-sm"></span>
+                <span id="sendImageWaLabel">Upload &amp; Send Images on WhatsApp (3 Slots)</span>
+              </button>
+
+              <div id="presetGraphics" class="preset-grid"></div>
+
+              <div class="sliders-block">
+                <div>
+                  <div class="slider-meta">
+                    <label for="scaleSlider">Scale</label>
+                    <span id="scaleValue">95%</span>
+                  </div>
+                  <input id="scaleSlider" type="range" min="20" max="240" value="95" class="studio-slider" />
+                </div>
+                <div class="slider-pair">
+                  <div>
+                    <div class="slider-meta">
+                      <label for="posXSlider">X-Axis (Left / Right)</label>
+                      <span id="posXValue">0px</span>
+                    </div>
+                    <input id="posXSlider" type="range" min="-160" max="160" value="0" class="studio-slider" />
+                  </div>
+                  <div>
+                    <div class="slider-meta">
+                      <label for="posYSlider">Y-Axis (Up / Down)</label>
+                      <span id="posYValue">0px</span>
+                    </div>
+                    <input id="posYSlider" type="range" min="-160" max="160" value="0" class="studio-slider" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Price Breakdown & Add to Cart -->
+            <div class="control-section-divider">
+              <div class="price-box">
+                <div class="price-row">
+                  <span>Base Heavyweight T Shirt</span>
+                  <span class="val">₹380</span>
+                </div>
+                <div class="price-row">
+                  <span id="pricePrintLabel">DTF Large / Back Print</span>
+                  <span id="pricePrintCost" class="val">₹150</span>
+                </div>
+                <div class="price-row total">
+                  <span>Total</span>
+                  <span id="priceTotal" class="val">₹530</span>
+                </div>
+              </div>
+
+              <button id="addToCartBtn" type="button" class="btn-primary btn-full" style="margin-top:1rem">
+                <span data-icon="shopping-bag" data-icon-class="icon-md"></span>
+                Add T Shirt to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. LOGO T SHIRTS ==================== -->
+    <section id="collections" class="section section-border">
+      <div class="container">
+        <div class="section-header-split">
+          <div>
+            <span class="section-eyebrow">Original Drops</span>
+            <h2 class="section-title">Logo T Shirts</h2>
+            <p class="section-desc">Quick-add our curated original DTF graphic t shirts or load any design directly into the Custom Studio.</p>
+          </div>
+        </div>
+
+        <div id="galleryGrid" class="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. WHY CYT_CLOTHING ==================== -->
+    <section id="pricing" class="section section-muted section-border">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="section-eyebrow">The CYT Standard</span>
+          <h2 class="section-title">Why CYT_clothing?</h2>
+          <p class="section-desc">Engineered for streetwear enthusiasts who demand razor-sharp detail, deep pigment, and prints that outlast the hype.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon volt"><span data-icon="layers" data-icon-class="icon-lg"></span></div>
+            <h3 class="feature-title">DTF Heat-Press Quality</h3>
+            <p class="feature-text">Ultra-vibrant colors, soft hand-feel, crack-resistant curing, and verified <strong>50+ wash durability</strong>.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon cyber"><span data-icon="shirt" data-icon-class="icon-lg"></span></div>
+            <h3 class="feature-title">Oversized &amp; Regular Fits</h3>
+            <p class="feature-text">Combed heavyweight cotton blanks engineered to drape cleanly for everyday streetwear styling.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon purple"><span data-icon="zap" data-icon-class="icon-lg"></span></div>
+            <h3 class="feature-title">Fast Turnaround</h3>
+            <p class="feature-text">In-house DTF printing &amp; heat pressing means your custom piece dispatches within 24–48 business hours.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon emerald"><span data-icon="package-check" data-icon-class="icon-lg"></span></div>
+            <h3 class="feature-title">No Minimum Order</h3>
+            <p class="feature-text">Order a single 1-of-1 custom t shirt for yourself or bulk drops for your crew, college fest, or brand.</p>
+          </div>
+        </div>
+
+        <div class="tiers-grid">
+          <div class="tier-card">
+            <div>
+              <div class="tier-title">Base Blank T Shirt</div>
+              <div class="tier-sub">Heavyweight cotton (No print)</div>
+            </div>
+            <div class="tier-price"><strong>₹380</strong><span>Min Price</span></div>
+          </div>
+          <div class="tier-card">
+            <div>
+              <div class="tier-title">Single-Side DTF Print</div>
+              <div class="tier-sub">Front Chest or 42 cm Back Print</div>
+            </div>
+            <div class="tier-price"><strong>₹450–₹530</strong><span>₹380 + ₹70/₹150</span></div>
+          </div>
+          <div class="tier-card highlight">
+            <div>
+              <div class="tier-title">Full 3-Zone Combo <span class="tier-badge">MAX</span></div>
+              <div class="tier-sub">Front + Back + Chest Print</div>
+            </div>
+            <div class="tier-price"><strong>₹650</strong><span>₹380 + ₹270</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. SIZE GUIDE ==================== -->
+    <section id="size-guide" class="section section-border">
+      <div class="container container-narrow">
+        <div class="section-header-center">
+          <span class="section-eyebrow">Measurements in CM</span>
+          <h2 class="section-title">Size Guide &amp; Print Specs</h2>
+          <p class="section-desc">All measurements are in centimeters (cm). Tolerance ±1.5 cm.</p>
+        </div>
+
+        <div class="table-card">
+          <div class="table-scroll">
+            <table class="size-table">
+              <thead>
+                <tr>
+                  <th scope="col">Size</th>
+                  <th scope="col">Chest (cm)</th>
+                  <th scope="col">Length (cm)</th>
+                  <th scope="col">Shoulder (cm)</th>
+                  <th scope="col" class="accent-col">Rec. Back Print</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>S</strong></td>
+                  <td class="font-mono">96 cm</td>
+                  <td class="font-mono">68 cm</td>
+                  <td class="font-mono">44 cm</td>
+                  <td class="font-mono">38 cm</td>
+                </tr>
+                <tr>
+                  <td><strong>M</strong></td>
+                  <td class="font-mono">102 cm</td>
+                  <td class="font-mono">71 cm</td>
+                  <td class="font-mono">46 cm</td>
+                  <td class="font-mono">40 cm</td>
+                </tr>
+                <tr class="standard-row">
+                  <td class="text-accent"><strong>L</strong><span class="standard-badge">STANDARD</span></td>
+                  <td class="font-mono text-white"><strong>108 cm</strong></td>
+                  <td class="font-mono text-white"><strong>74 cm</strong></td>
+                  <td class="font-mono text-white"><strong>49 cm</strong></td>
+                  <td class="font-mono text-accent"><strong>42 cm</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>XL</strong></td>
+                  <td class="font-mono">114 cm</td>
+                  <td class="font-mono">76 cm</td>
+                  <td class="font-mono">51 cm</td>
+                  <td class="font-mono">44 cm</td>
+                </tr>
+                <tr>
+                  <td><strong>XXL</strong></td>
+                  <td class="font-mono">120 cm</td>
+                  <td class="font-mono">78 cm</td>
+                  <td class="font-mono">53 cm</td>
+                  <td class="font-mono">45 cm</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 7. FOOTER ==================== -->
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-link">
+            <div class="brand-logo-box">
+              <svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg" aria-label="CYT Logo">
+                <g fill="none" stroke="#181b1e" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M97 34 C97 14 123 14 123 30 C123 42 110 44 110 54 L110 60" stroke-width="9" />
+                  <path d="M110 58 L91 70 M110 58 L129 70" stroke-width="10" />
+                  <path d="M36 96 L18 106 C10 111 13 121 24 121 L52 121" stroke-width="10" />
+                  <path d="M184 96 L202 106 C210 111 207 121 196 121 L168 121" stroke-width="10" />
+                  <path d="M77 77 L50 93 C36 101 44 121 66 121 L136 121" stroke-width="11" />
+                  <path d="M89 72 L110 100 L131 72 M110 100 L110 114" stroke-width="11" />
+                  <path d="M142 74 L173 91 M156 82 L156 121" stroke-width="11" />
+                </g>
+                <g stroke="#ffffff" stroke-width="2.2">
+                  <line x1="87" y1="67" x2="94" y2="75" />
+                  <line x1="133" y1="67" x2="126" y2="75" />
+                  <line x1="74" y1="73" x2="82" y2="85" />
+                  <line x1="146" y1="73" x2="138" y2="85" />
+                  <line x1="33" y1="90" x2="40" y2="104" />
+                  <line x1="187" y1="90" x2="180" y2="104" />
+                  <line x1="144" y1="115" x2="144" y2="127" />
+                  <line x1="168" y1="115" x2="168" y2="127" />
+                </g>
+              </svg>
+            </div>
+            <span class="brand-name" style="font-size:1.25rem">CYT<span>_clothing</span></span>
+          </div>
+          <p class="footer-brand-desc">
+            Customize Your T Shirt. Premium Direct-to-Film (DTF) heat-press printed streetwear crafted for bold everyday expression. Shipping across India.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#customize">Custom Studio</a></li>
+            <li><a href="#collections">Logo T Shirts</a></li>
+            <li><a href="#pricing">DTF Quality &amp; Pricing</a></li>
+            <li><a href="#size-guide">Size Guide</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Connect &amp; Order</h4>
+          <div class="connect-pills">
+            <a href="tel:+918973068736" class="connect-pill">
+              <span data-icon="phone" data-icon-class="text-accent"></span>
+              +91 89730 68736
+            </a>
+            <button type="button" data-wa-chat class="connect-pill whatsapp">
+              <span data-icon="message-circle"></span>
+              Chat on WhatsApp
+            </button>
+            <a href="mailto:cytclothing26@gmail.com" class="connect-pill">
+              <span data-icon="mail" data-icon-class="text-accent"></span>
+              cytclothing26@gmail.com
+            </a>
+            <a href="https://www.instagram.com/cyt_clothing/" target="_blank" rel="noopener noreferrer" class="connect-pill instagram">
+              <span data-icon="instagram" data-icon-class="text-pink"></span>
+              @cyt_clothing
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 CYT_clothing. All rights reserved.</p>
+        <div class="policy-inline-links">
+          <button type="button" data-policy="shipping">Shipping &amp; Delivery</button>
+          <button type="button" data-policy="returns">Returns</button>
+          <button type="button" data-policy="care">Wash Care</button>
+          <button type="button" data-policy="privacy">Privacy &amp; Terms</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== SHOPPING CART DRAWER ==================== -->
+  <div id="cartDrawerOverlay" class="overlay-root hidden" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
+    <div id="cartBackdrop" class="backdrop"></div>
+    <aside class="cart-drawer">
+      <div class="drawer-header">
+        <div>
+          <h3 id="cartDrawerTitle" class="drawer-title">Your Cart</h3>
+          <p id="cartDrawerSubtitle" class="drawer-subtitle">0 items</p>
+        </div>
+        <div class="drawer-header-actions">
+          <button id="clearCartBtn" type="button" class="clear-cart-btn">Clear</button>
+          <button id="closeCartBtn" type="button" class="close-btn" aria-label="Close cart drawer">
+            <span data-icon="x" data-icon-class="icon-md"></span>
+          </button>
+        </div>
+      </div>
+
+      <div id="cartItemsContainer" class="cart-body"></div>
+
+      <div class="drawer-footer">
+        <div class="price-box" style="padding:0.75rem 0.9rem">
+          <div class="price-row"><span>Subtotal</span><span id="cartSubtotal" class="val">₹0</span></div>
+          <div class="price-row"><span>Shipping</span><span id="cartShipping" class="val">—</span></div>
+          <div class="price-row total"><span>Total</span><span id="cartGrandTotal" class="val">₹0</span></div>
+        </div>
+        <button id="checkoutBtn" type="button" class="btn-primary btn-full" disabled>
+          Proceed to Order
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== CHECKOUT MODAL ==================== -->
+  <div id="checkoutModal" class="overlay-root modal-root hidden" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
+    <div id="checkoutBackdrop" class="backdrop"></div>
+    <div class="modal-card modal-wide">
+      <div id="checkoutFormView">
+        <div class="modal-header">
+          <h3 id="checkoutModalTitle" class="modal-title">Order on WhatsApp (With Image)</h3>
+          <button id="closeCheckoutBtn" type="button" class="close-btn" aria-label="Close order modal">
+            <span data-icon="x"></span>
+          </button>
+        </div>
+
+        <div id="checkoutOrderPreview" class="checkout-order-preview">
+          <div class="checkout-preview-head">
+            <strong><span data-icon="image" data-icon-class="icon-sm"></span> Order Image Preview</strong>
+            <span id="orderSheetStatus">Ready</span>
+          </div>
+          <div id="orderSheetPreviewBody">
+            <div class="order-sheet-loading">Generating customized preview image…</div>
+          </div>
+        </div>
+
+        <div id="checkoutUploadNotice" class="checkout-notice hidden" style="margin-top:0.75rem">
+          <span data-icon="alert-triangle" data-icon-class="icon-sm"></span>
+          <span>Includes custom uploaded artwork. We'll include your mockup preview on the Order Image — attach the original PNG/JPG file in WhatsApp too for sharpest print quality.</span>
+        </div>
+
+        <form id="checkoutForm" class="checkout-form" novalidate style="margin-top:0.85rem">
+          <div>
+            <label for="checkoutName" class="field-sub-label">Full Name *</label>
+            <input id="checkoutName" type="text" autocomplete="name" class="text-input" />
+            <div id="checkoutNameError" class="field-error" role="alert"></div>
+          </div>
+          <div>
+            <label for="checkoutPhone" class="field-sub-label">Phone / WhatsApp *</label>
+            <input id="checkoutPhone" type="tel" autocomplete="tel" class="text-input" />
+            <div id="checkoutPhoneError" class="field-error" role="alert"></div>
+          </div>
+          <div>
+            <label for="checkoutAddress" class="field-sub-label">Shipping Address *</label>
+            <textarea id="checkoutAddress" rows="2" autocomplete="street-address" class="textarea-input"></textarea>
+            <div id="checkoutAddressError" class="field-error" role="alert"></div>
+          </div>
+
+          <div class="price-box" style="padding:0.75rem 0.9rem">
+            <div class="price-row"><span>Subtotal</span><span id="checkoutSubtotal" class="val">₹0</span></div>
+            <div class="price-row"><span>Shipping</span><span id="checkoutShipping" class="val">—</span></div>
+            <div class="price-row total"><span>Grand Total</span><span id="checkoutTotal" class="val">₹0</span></div>
+          </div>
+
+          <button id="sendWhatsAppBtn" type="submit" class="btn-whatsapp btn-full">
+            <span data-icon="message-circle" data-icon-class="icon-md"></span>
+            <span id="sendWhatsAppLabel">Send Order + Image on WhatsApp</span>
+          </button>
+          <p id="checkoutShareHint" class="checkout-helper-note">
+            On mobile, this opens your share menu with both the customized image &amp; order text. On desktop, it saves/copies the image and opens WhatsApp with full order details.
+          </p>
+
+          <div class="checkout-action-grid">
+            <button id="downloadOrderImgBtn" type="button" class="btn-compact">
+              <span data-icon="download" data-icon-class="icon-sm"></span>
+              Download Image
+            </button>
+            <button id="copyOrderImgBtn" type="button" class="btn-compact">
+              <span data-icon="image" data-icon-class="icon-sm"></span>
+              Copy Image
+            </button>
+          </div>
+          <button id="copySummaryBtn" type="button" class="btn-secondary btn-full" style="padding:0.65rem 1rem;font-size:0.82rem">
+            <span data-icon="copy"></span>
+            Copy Order Text (for Instagram DM / Email)
+          </button>
+        </form>
+      </div>
+
+      <div id="checkoutSuccessView" class="success-view hidden">
+        <div class="success-circle">
+          <span data-icon="check-circle" data-icon-class="icon-lg"></span>
+        </div>
+        <h3 id="successHeading">WhatsApp Order Ready!</h3>
+        <p id="successBody">Your Order Image PNG and details are ready.</p>
+
+        <div id="successOrderPreview" class="checkout-order-preview" style="width:100%;margin-top:0.25rem"></div>
+
+        <div id="successUploadDownloads" class="upload-dl-box hidden">
+          <div class="upload-dl-title">Original Uploaded Artwork (attach for best print quality)</div>
+          <div id="successUploadList" class="upload-dl-list"></div>
+        </div>
+
+        <div class="checkout-action-grid">
+          <button id="successDownloadImgBtn" type="button" class="btn-compact">
+            <span data-icon="download" data-icon-class="icon-sm"></span>
+            Save Image PNG
+          </button>
+          <button id="successCopyImgBtn" type="button" class="btn-compact">
+            <span data-icon="image" data-icon-class="icon-sm"></span>
+            Copy Image
+          </button>
+        </div>
+        <div class="checkout-action-grid">
+          <button id="successShareBtn" type="button" class="btn-compact">
+            <span data-icon="share-2" data-icon-class="icon-sm"></span>
+            Share Image + Text
+          </button>
+          <button id="successOpenWaBtn" type="button" class="btn-compact" style="border-color:rgba(16,185,129,0.45);color:#34d399">
+            <span data-icon="external-link" data-icon-class="icon-sm"></span>
+            Open WhatsApp
+          </button>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:0.65rem;justify-content:center;margin-top:0.35rem;width:100%">
+          <button id="keepCartBtn" type="button" class="btn-secondary" style="padding:0.6rem 1.1rem;font-size:0.82rem;flex:1">Keep Cart &amp; Close</button>
+          <button id="clearCartAfterOrderBtn" type="button" class="btn-primary" style="padding:0.6rem 1.1rem;font-size:0.82rem;flex:1">Clear Cart &amp; Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 3-SLOT WHATSAPP IMAGE UPLOAD MODAL ==================== -->
+  <div id="waUploadModal" class="overlay-root modal-root hidden" role="dialog" aria-modal="true" aria-labelledby="waUploadModalTitle">
+    <div id="waUploadBackdrop" class="backdrop"></div>
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <div>
+          <h3 id="waUploadModalTitle" class="modal-title">Upload &amp; Send Images on WhatsApp</h3>
+          <p id="waUploadSubtitle" class="drawer-subtitle">Add up to 3 images — Front, Back &amp; Chest (max 10 MB each)</p>
+        </div>
+        <button id="closeWaUploadBtn" type="button" class="close-btn" aria-label="Close image upload modal">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+
+      <div id="waSlotsGrid" class="wa-slots-grid"></div>
+
+      <input id="waSlotFileInput" type="file" accept="image/png,image/jpeg,image/webp" class="sr-only" />
+
+      <div style="margin-top:1rem;display:flex;flex-direction:column;gap:0.6rem">
+        <button id="waSendAllSlotsBtn" type="button" class="btn-whatsapp btn-full" disabled>
+          <span data-icon="message-circle" data-icon-class="icon-md"></span>
+          <span id="waSendAllSlotsLabel">Send Images on WhatsApp</span>
+        </button>
+        <p class="checkout-helper-note">
+          On mobile, this opens your share menu with all added images &amp; tee details ready for WhatsApp. On desktop, it copies your latest image, downloads all added images, and opens WhatsApp.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== POLICY MODAL ==================== -->
+  <div id="policyModal" class="overlay-root modal-root hidden" role="dialog" aria-modal="true" aria-labelledby="policyModalTitle">
+    <div id="policyBackdrop" class="backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="policyModalTitle" class="modal-title">Policy</h3>
+        <button id="closePolicyBtn" type="button" class="close-btn" aria-label="Close policy modal">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+      <div id="policyModalBody" class="policy-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <div class="toast-inner">
+      <span data-icon="check" data-icon-class="text-accent"></span>
+      <span id="toastMsg">Added to cart</span>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp Button -->
+  <button type="button" data-wa-chat aria-label="Chat on WhatsApp" class="wa-fab">
+    <span data-icon="message-circle" data-icon-class="icon-md"></span>
+    <span class="wa-fab-label">WhatsApp</span>
+  </button>
+
+  <!-- Local Modular Scripts (no CDN dependency, works offline & over file://) -->
+  <script src="assets/icons.js"></script>
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
