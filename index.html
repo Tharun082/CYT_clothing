@@ -22,10 +22,11 @@
   <!-- Inline SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090b'/%3E%3Cpath d='M28 19c0-7 8-7 8-1 0 4-4 5-4 8v3m0-1L12 43c-3 2-1 6 3 6h34c4 0 6-4 3-6L32 28' fill='none' stroke='%23d4ff00' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 
-  <!-- Optional Google Fonts (graceful offline fallback defined in styles.css) -->
+  <!-- Non-blocking Google Fonts (graceful instant offline fallback defined in styles.css) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" /></noscript>
 
   <!-- Local Static Production Stylesheet (zero runtime Tailwind compiler) -->
   <link rel="stylesheet" href="assets/styles.css" />
@@ -242,6 +243,11 @@
                       <filter id="clothShadow" x="-10%" y="-10%" width="120%" height="120%">
                         <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000" flood-opacity="0.45" />
                       </filter>
+                      <linearGradient id="fabricHighlight" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.09" />
+                        <stop offset="45%" stop-color="#ffffff" stop-opacity="0" />
+                        <stop offset="100%" stop-color="#000000" stop-opacity="0.22" />
+                      </linearGradient>
                       <clipPath id="teeBodyClip" clipPathUnits="objectBoundingBox">
                         <path id="teeClipPath" transform="scale(0.0025, 0.00238095238)"
                           d="M115,38 L52,72 L10,148 L72,186 L96,144 L96,386 Q200,400 304,386 L304,144 L328,186 L390,148 L348,72 L285,38 Q200,66 115,38 Z" />
@@ -254,6 +260,8 @@
                     <path id="teeBodyPath"
                       d="M115,38 L52,72 L10,148 L72,186 L96,144 L96,386 Q200,400 304,386 L304,144 L328,186 L390,148 L348,72 L285,38 Q200,66 115,38 Z"
                       fill="#121215" stroke="#27272a" stroke-width="2" filter="url(#clothShadow)" />
+                    <path d="M115,38 L52,72 L10,148 L72,186 L96,144 L96,386 Q200,400 304,386 L304,144 L328,186 L390,148 L348,72 L285,38 Q200,66 115,38 Z"
+                      fill="url(#fabricHighlight)" pointer-events="none" />
                     <path id="teeCollarPath" d="M138,44 Q200,66 262,44" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="3" stroke-linecap="round" />
                     <path id="teeNeckHole" d="M140,42 Q200,92 260,42 Q200,56 140,42 Z" fill="rgba(0,0,0,0.35)" class="hidden" />
                     <path id="teeLeftSeam" d="M112,48 L96,144" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="1.5" />
@@ -437,11 +445,26 @@
 
             <div class="bg-tol-row">
               <div class="slider-meta">
+                <span>Removal Mode</span>
+              </div>
+              <div class="bg-backdrop-tabs" role="group" aria-label="Background removal mode" style="width:100%">
+                <button type="button" class="bg-backdrop-btn active" data-bg-mode="edge" style="flex:1">Edge Only (Safer)</button>
+                <button type="button" class="bg-backdrop-btn" data-bg-mode="global" style="flex:1">All Matching (Holes)</button>
+              </div>
+            </div>
+
+            <div class="bg-tol-row">
+              <div class="slider-meta">
                 <label for="bgToolTolerance">Background Sensitivity</label>
                 <span id="bgToolToleranceVal">38</span>
               </div>
               <input id="bgToolTolerance" type="range" min="10" max="120" value="38" class="studio-slider" />
             </div>
+
+            <p class="hint-box" style="margin-top:0">
+              <span data-icon="info" data-icon-class="icon-sm text-accent"></span>
+              <span>Best for solid white, black, or single-color backdrops. Large images auto-scale to 1600 px so mobile stays smooth.</span>
+            </p>
 
             <div style="display:flex;gap:0.5rem">
               <button id="bgToolRunBtn" type="button" class="btn-primary" style="flex:1;padding:0.75rem 1rem;font-size:0.88rem" disabled>
