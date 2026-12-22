@@ -29,7 +29,7 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" /></noscript>
 
   <!-- Local Static Production Stylesheet (zero runtime Tailwind compiler) -->
-  <link rel="stylesheet" href="assets/styles.css?v=20261222c" />
+  <link rel="stylesheet" href="assets/styles.css?v=20261222d" />
 </head>
 <body>
   <a href="#mainContent" class="skip-link">Skip to main content</a>
@@ -463,6 +463,16 @@
                 </div>
                 <div class="bgr-progress-track">
                   <div id="bgProgressBar" class="bgr-progress-fill" style="width:0%"></div>
+                </div>
+              </div>
+              <div id="bgAiErrorBox" class="bgr-error-box hidden" role="alert">
+                <div class="bgr-error-msg">
+                  <span data-icon="alert-triangle" data-icon-class="icon-sm"></span>
+                  <span id="bgAiErrorText">AI engine failed to load.</span>
+                </div>
+                <div class="bgr-error-actions">
+                  <button id="bgRetryAiBtn" type="button" class="bgr-chip">Retry AI</button>
+                  <button id="bgFallbackColorBtn" type="button" class="bgr-chip active">Use Solid Color</button>
                 </div>
               </div>
             </div>
@@ -1024,9 +1034,9 @@
   </button>
 
   <!-- Local Modular Scripts (no CDN dependency, works offline & over file://) -->
-  <script src="assets/icons.js?v=20261222c"></script>
-  <script src="assets/data.js?v=20261222c"></script>
-  <script src="assets/app.js?v=20261222c"></script>
+  <script src="assets/icons.js?v=20261222d"></script>
+  <script src="assets/data.js?v=20261222d"></script>
+  <script src="assets/app.js?v=20261222d"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
   const supabaseUrl = 'https://cuxvxgllpteaqxqcfyrj.supabase.co';
