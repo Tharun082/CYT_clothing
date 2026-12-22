@@ -417,7 +417,7 @@
             <div class="bg-compare-grid">
               <div class="bg-compare-pane">
                 <span class="bg-pane-label">Original</span>
-                <div id="bgOriginalStage" class="bg-stage bg-checker">
+                <div id="bgOriginalStage" class="bg-stage bg-checker" style="cursor:crosshair" title="Click any background pixel to remove that exact color">
                   <span class="bg-stage-empty">No image uploaded</span>
                 </div>
               </div>
@@ -451,6 +451,14 @@
                 <button type="button" class="bg-backdrop-btn active" data-bg-mode="edge" style="flex:1">Edge Only (Safer)</button>
                 <button type="button" class="bg-backdrop-btn" data-bg-mode="global" style="flex:1">All Matching (Holes)</button>
               </div>
+            </div>
+
+            <div id="bgColorRow" class="bg-color-row hidden">
+              <div style="display:flex;align-items:center;gap:0.5rem">
+                <span id="bgDetectedSwatch" class="bg-detected-swatch"></span>
+                <span id="bgDetectedLabel" class="font-mono" style="font-size:0.74rem;color:#e4e4e7">Target BG: Auto</span>
+              </div>
+              <button id="bgResetColorBtn" type="button" style="font-size:0.72rem;color:var(--accent);font-weight:600">Auto-detect</button>
             </div>
 
             <div class="bg-tol-row">
@@ -669,6 +677,7 @@
           <h4 class="footer-heading">Quick Links</h4>
           <ul class="footer-links">
             <li><a href="#customize">Custom Studio</a></li>
+            <li><a href="#bg-remover">BG Remover</a></li>
             <li><a href="#collections">Logo T Shirts</a></li>
             <li><a href="#pricing">DTF Quality &amp; Pricing</a></li>
             <li><a href="#size-guide">Size Guide</a></li>
