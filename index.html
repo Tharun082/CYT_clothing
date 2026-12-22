@@ -29,7 +29,7 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" /></noscript>
 
   <!-- Local Static Production Stylesheet (zero runtime Tailwind compiler) -->
-  <link rel="stylesheet" href="assets/styles.css?v=20261222b" />
+  <link rel="stylesheet" href="assets/styles.css?v=20261222c" />
 </head>
 <body>
   <a href="#mainContent" class="skip-link">Skip to main content</a>
@@ -70,6 +70,7 @@
       <nav class="desktop-nav" aria-label="Primary">
         <a href="#home">Home</a>
         <a href="#customize">Customize</a>
+        <a href="#bg-remover">BG Remover</a>
         <a href="#collections">Logo T Shirts</a>
         <a href="#pricing">Pricing &amp; Quality</a>
         <a href="#contact">Contact</a>
@@ -94,6 +95,7 @@
     <nav id="mobileMenu" class="mobile-menu hidden" aria-label="Mobile navigation">
       <a href="#home">Home</a>
       <a href="#customize">Customize</a>
+      <a href="#bg-remover">BG Remover</a>
       <a href="#collections">Logo T Shirts</a>
       <a href="#pricing">Pricing &amp; Quality</a>
       <a href="#contact">Contact</a>
@@ -326,6 +328,11 @@
                 <input id="imageUploadInput" type="file" accept="image/png,image/jpeg,image/webp" class="sr-only" />
               </label>
 
+              <a href="#bg-remover" class="bg-inline-shortcut">
+                <span data-icon="wand-2" data-icon-class="icon-sm text-accent"></span>
+                <span>Need a transparent PNG? <strong>Open Pro BG Remover</strong></span>
+              </a>
+
               <div id="layersList" class="layers-list"></div>
 
               <button id="sendImageWaBtn" type="button" class="btn-whatsapp btn-full" style="margin-top:0.65rem;padding:0.7rem 1rem;font-size:0.84rem">
@@ -383,6 +390,205 @@
                 <span data-icon="shopping-bag" data-icon-class="icon-md"></span>
                 Add T Shirt to Cart
               </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3B. PRO BACKGROUND REMOVER ==================== -->
+    <section id="bg-remover" class="section section-muted section-border">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="section-eyebrow">Pro Cutout Studio</span>
+          <h2 class="section-title">Background Remover</h2>
+          <p class="section-desc">Remove backgrounds from real photos with in-browser AI or cut out solid logo backgrounds instantly — 100% private, zero uploads to any server.</p>
+        </div>
+
+        <div class="panel-card bgr-shell">
+          <!-- Upload Area -->
+          <label id="bgDropzone" class="bgr-dropzone">
+            <div class="bgr-dropzone-icon">
+              <span data-icon="wand-2" data-icon-class="icon-lg"></span>
+            </div>
+            <div class="bgr-dropzone-title">Drop your image here, browse, or paste (Ctrl+V)</div>
+            <div class="bgr-dropzone-sub">PNG, JPG, WebP • max 10 MB • Ready for DTF transparent printing</div>
+            <input id="bgFileInput" type="file" accept="image/png,image/jpeg,image/webp" class="sr-only" />
+          </label>
+
+          <!-- Engine & Controls -->
+          <div class="bgr-controls-card">
+            <div class="bgr-top-bar">
+              <div class="bgr-engine-tabs" role="tablist" aria-label="Background removal engine">
+                <button type="button" data-bgr-engine="ai" class="bgr-engine-btn active" role="tab" aria-selected="true">
+                  <span data-icon="sparkles" data-icon-class="icon-sm"></span>
+                  AI Smart Remove
+                  <span class="bgr-badge-rec">Best</span>
+                </button>
+                <button type="button" data-bgr-engine="color" class="bgr-engine-btn" role="tab" aria-selected="false">
+                  <span data-icon="wand-2" data-icon-class="icon-sm"></span>
+                  Solid Color Cutout
+                  <span class="bgr-badge-fast">Instant</span>
+                </button>
+              </div>
+
+              <div class="bgr-right-options">
+                <label class="bgr-toggle-pill" for="bgTrimToggle">
+                  <input id="bgTrimToggle" type="checkbox" checked />
+                  <span data-icon="crop" data-icon-class="icon-sm"></span>
+                  <span>Trim Borders</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- AI Engine Panel -->
+            <div id="bgAiPanel" class="bgr-engine-panel">
+              <div class="bgr-ai-row">
+                <div class="bgr-ai-models" role="group" aria-label="AI model quality">
+                  <button type="button" data-bgr-model="isnet_quint8" class="bgr-chip active">Fast (~40 MB)</button>
+                  <button type="button" data-bgr-model="isnet_fp16" class="bgr-chip">HD Quality (~80 MB)</button>
+                </div>
+                <button id="bgRunAiBtn" type="button" class="btn-primary bgr-run-btn" disabled>
+                  <span data-icon="sparkles" data-icon-class="icon-sm"></span>
+                  Remove Background (AI)
+                </button>
+              </div>
+              <p id="bgAiNote" class="bgr-helper-text">
+                Works best on photos, people, products, streetwear &amp; complex backgrounds. First run downloads &amp; caches the AI model in your browser so future edits are fast.
+              </p>
+              <div id="bgProgressWrap" class="bgr-progress-wrap hidden" aria-live="polite">
+                <div class="bgr-progress-meta">
+                  <span id="bgProgressLabel">Preparing AI engine…</span>
+                  <span id="bgProgressPct">0%</span>
+                </div>
+                <div class="bgr-progress-track">
+                  <div id="bgProgressBar" class="bgr-progress-fill" style="width:0%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Solid Color Engine Panel -->
+            <div id="bgColorPanel" class="bgr-engine-panel hidden">
+              <div class="bgr-color-grid">
+                <div class="bgr-control-group">
+                  <span class="bgr-label">Cutout Scope</span>
+                  <div class="bgr-chip-row">
+                    <button type="button" data-bgr-scope="edges" class="bgr-chip active">Edges Only</button>
+                    <button type="button" data-bgr-scope="all" class="bgr-chip">All Matching</button>
+                  </div>
+                </div>
+
+                <div class="bgr-control-group">
+                  <span class="bgr-label">Target Background Color</span>
+                  <div class="bgr-swatch-row">
+                    <input id="bgColorPicker" type="color" value="#ffffff" class="bgr-color-input" aria-label="Pick background color to remove" />
+                    <span id="bgColorHex" class="bgr-hex-val">#FFFFFF</span>
+                    <button id="bgAutoColorBtn" type="button" class="bgr-chip">Auto</button>
+                  </div>
+                </div>
+
+                <div class="bgr-control-group">
+                  <div class="slider-meta">
+                    <label for="bgTolSlider" class="bgr-label" style="margin:0">Tolerance</label>
+                    <span id="bgTolValue">36</span>
+                  </div>
+                  <input id="bgTolSlider" type="range" min="5" max="110" value="36" class="studio-slider" />
+                </div>
+
+                <div class="bgr-control-group">
+                  <div class="slider-meta">
+                    <label for="bgSoftSlider" class="bgr-label" style="margin:0">Edge Softness</label>
+                    <span id="bgSoftValue">14</span>
+                  </div>
+                  <input id="bgSoftSlider" type="range" min="0" max="40" value="14" class="studio-slider" />
+                </div>
+              </div>
+
+              <div class="bgr-color-footer">
+                <label class="bgr-toggle-pill" for="bgDefringeToggle">
+                  <input id="bgDefringeToggle" type="checkbox" checked />
+                  <span>Remove Edge Halo (Defringe)</span>
+                </label>
+                <span class="bgr-helper-inline">Best for flat logos &amp; stickers. Runs 100% offline.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Before / After Workspace -->
+          <div id="bgWorkspace" class="bgr-workspace hidden">
+            <!-- Touch-Up Brush & Backdrop Bar -->
+            <div class="bgr-toolbar">
+              <div class="bgr-tool-group" role="group" aria-label="Touch-up brush mode">
+                <button type="button" data-bgr-tool="inspect" class="bgr-chip active">Inspect</button>
+                <button type="button" data-bgr-tool="erase" class="bgr-chip">
+                  <span data-icon="eraser" data-icon-class="icon-sm"></span>
+                  Erase
+                </button>
+                <button type="button" data-bgr-tool="restore" class="bgr-chip">
+                  <span data-icon="brush" data-icon-class="icon-sm"></span>
+                  Restore
+                </button>
+                <div id="bgBrushSizeWrap" class="bgr-brush-size hidden">
+                  <label for="bgBrushSize">Size</label>
+                  <input id="bgBrushSize" type="range" min="6" max="90" value="26" class="studio-slider" style="width:5.5rem" />
+                  <span id="bgBrushSizeVal">26px</span>
+                </div>
+                <button id="bgUndoBtn" type="button" class="bgr-chip" disabled>
+                  <span data-icon="undo-2" data-icon-class="icon-sm"></span>
+                  Undo
+                </button>
+              </div>
+
+              <div class="bgr-backdrop-group" role="group" aria-label="Preview backdrop color">
+                <span class="bgr-label" style="margin:0">Backdrop</span>
+                <button type="button" data-bgr-bg="checker" class="bgr-bg-dot bgr-bg-checker active" title="Transparent Checker" aria-label="Checkerboard backdrop"></button>
+                <button type="button" data-bgr-bg="black" class="bgr-bg-dot bgr-bg-black" title="Black Tee" aria-label="Black backdrop"></button>
+                <button type="button" data-bgr-bg="white" class="bgr-bg-dot bgr-bg-white" title="White Tee" aria-label="White backdrop"></button>
+                <button type="button" data-bgr-bg="red" class="bgr-bg-dot bgr-bg-red" title="Red" aria-label="Red backdrop"></button>
+                <button type="button" data-bgr-bg="volt" class="bgr-bg-dot bgr-bg-volt" title="Volt Lime" aria-label="Volt lime backdrop"></button>
+              </div>
+            </div>
+
+            <!-- Side-by-Side Canvases -->
+            <div class="bgr-compare-grid">
+              <div class="bgr-pane">
+                <div class="bgr-pane-head">
+                  <span>Original</span>
+                  <span id="bgOriginalMeta" class="bgr-pane-meta"></span>
+                </div>
+                <div id="bgOriginalStage" class="bgr-stage bgr-stage-original">
+                  <canvas id="bgOriginalCanvas" class="bgr-canvas"></canvas>
+                </div>
+              </div>
+
+              <div class="bgr-pane">
+                <div class="bgr-pane-head">
+                  <span>Result Cutout</span>
+                  <span id="bgResultMeta" class="bgr-pane-meta"></span>
+                </div>
+                <div id="bgResultStage" class="bgr-stage bgr-bg-checker">
+                  <canvas id="bgResultCanvas" class="bgr-canvas"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- Actions & Stats -->
+            <div class="bgr-actions-bar">
+              <div id="bgStatsText" class="bgr-stats">Ready</div>
+              <div class="bgr-action-btns">
+                <button id="bgClearBtn" type="button" class="btn-secondary bgr-btn-sm">
+                  <span data-icon="trash-2" data-icon-class="icon-sm"></span>
+                  Clear
+                </button>
+                <button id="bgDownloadBtn" type="button" class="btn-secondary bgr-btn-sm" disabled>
+                  <span data-icon="download" data-icon-class="icon-sm"></span>
+                  Download PNG
+                </button>
+                <button id="bgUseInStudioBtn" type="button" class="btn-primary bgr-btn-sm" disabled>
+                  <span data-icon="shirt" data-icon-class="icon-sm"></span>
+                  Apply to T-Shirt Studio
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -567,6 +773,7 @@
           <h4 class="footer-heading">Quick Links</h4>
           <ul class="footer-links">
             <li><a href="#customize">Custom Studio</a></li>
+            <li><a href="#bg-remover">BG Remover</a></li>
             <li><a href="#collections">Logo T Shirts</a></li>
             <li><a href="#pricing">DTF Quality &amp; Pricing</a></li>
             <li><a href="#size-guide">Size Guide</a></li>
@@ -817,9 +1024,9 @@
   </button>
 
   <!-- Local Modular Scripts (no CDN dependency, works offline & over file://) -->
-  <script src="assets/icons.js?v=20261222b"></script>
-  <script src="assets/data.js?v=20261222b"></script>
-  <script src="assets/app.js?v=20261222b"></script>
+  <script src="assets/icons.js?v=20261222c"></script>
+  <script src="assets/data.js?v=20261222c"></script>
+  <script src="assets/app.js?v=20261222c"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
   const supabaseUrl = 'https://cuxvxgllpteaqxqcfyrj.supabase.co';
