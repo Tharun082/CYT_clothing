@@ -29,7 +29,7 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" /></noscript>
 
   <!-- Local Static Production Stylesheet (zero runtime Tailwind compiler) -->
-  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/styles.css?v=20261222" />
 </head>
 <body>
   <a href="#mainContent" class="skip-link">Skip to main content</a>
@@ -464,9 +464,9 @@
             <div class="bg-tol-row">
               <div class="slider-meta">
                 <label for="bgToolTolerance">Background Sensitivity</label>
-                <span id="bgToolToleranceVal">38</span>
+                <span id="bgToolToleranceVal">42</span>
               </div>
-              <input id="bgToolTolerance" type="range" min="10" max="120" value="38" class="studio-slider" />
+              <input id="bgToolTolerance" type="range" min="10" max="180" value="42" class="studio-slider" />
             </div>
 
             <p class="hint-box" style="margin-top:0">
@@ -928,9 +928,9 @@
   </button>
 
   <!-- Local Modular Scripts (no CDN dependency, works offline & over file://) -->
-  <script src="assets/icons.js"></script>
-  <script src="assets/data.js"></script>
-  <script src="assets/app.js"></script>
+  <script src="assets/icons.js?v=20261222"></script>
+  <script src="assets/data.js?v=20261222"></script>
+  <script src="assets/app.js?v=20261222"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
   const supabaseUrl = 'https://cuxvxgllpteaqxqcfyrj.supabase.co';
