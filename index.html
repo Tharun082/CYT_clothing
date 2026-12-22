@@ -69,6 +69,7 @@
       <nav class="desktop-nav" aria-label="Primary">
         <a href="#home">Home</a>
         <a href="#customize">Customize</a>
+        <a href="#bg-remover">BG Remover</a>
         <a href="#collections">Logo T Shirts</a>
         <a href="#pricing">Pricing &amp; Quality</a>
         <a href="#contact">Contact</a>
@@ -93,6 +94,7 @@
     <nav id="mobileMenu" class="mobile-menu hidden" aria-label="Mobile navigation">
       <a href="#home">Home</a>
       <a href="#customize">Customize</a>
+      <a href="#bg-remover">BG Remover</a>
       <a href="#collections">Logo T Shirts</a>
       <a href="#pricing">Pricing &amp; Quality</a>
       <a href="#contact">Contact</a>
@@ -374,6 +376,91 @@
               <button id="addToCartBtn" type="button" class="btn-primary btn-full" style="margin-top:1rem">
                 <span data-icon="shopping-bag" data-icon-class="icon-md"></span>
                 Add T Shirt to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3B. BACKGROUND REMOVER TAB ==================== -->
+    <section id="bg-remover" class="section section-muted section-border">
+      <div class="container">
+        <div class="section-header-split">
+          <div>
+            <span class="section-eyebrow">Free Tool • Offline</span>
+            <h2 class="section-title">Background Remover</h2>
+            <p class="section-desc">Remove white, black, or solid backdrops from your artwork before printing. Preview transparency live, download PNG, or send straight to the Custom Studio.</p>
+          </div>
+        </div>
+
+        <div class="bg-tool-grid">
+          <!-- LEFT: Before / After Preview -->
+          <div class="panel-card">
+            <div class="bg-tool-topbar">
+              <span class="preview-badge" id="bgToolStatus">Upload an image to start</span>
+              <div class="bg-backdrop-tabs" role="group" aria-label="Preview backdrop">
+                <button type="button" class="bg-backdrop-btn active" data-bg-backdrop="checker">Grid</button>
+                <button type="button" class="bg-backdrop-btn" data-bg-backdrop="dark">Black</button>
+                <button type="button" class="bg-backdrop-btn" data-bg-backdrop="light">White</button>
+              </div>
+            </div>
+
+            <div class="bg-compare-grid">
+              <div class="bg-compare-pane">
+                <span class="bg-pane-label">Original</span>
+                <div id="bgOriginalStage" class="bg-stage bg-checker">
+                  <span class="bg-stage-empty">No image uploaded</span>
+                </div>
+              </div>
+              <div class="bg-compare-pane">
+                <span class="bg-pane-label">Result (Transparent PNG)</span>
+                <div id="bgResultStage" class="bg-stage bg-checker">
+                  <span class="bg-stage-empty">Result will appear here</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: Controls -->
+          <div class="panel-card controls-stack">
+            <label id="bgToolDropzone" class="upload-zone">
+              <div class="upload-zone-title">
+                <span data-icon="upload-cloud" data-icon-class="icon-md"></span>
+                <span>Upload PNG / JPG / WebP</span>
+              </div>
+              <span class="upload-zone-sub">Processed locally in your browser • max 10 MB</span>
+              <input id="bgToolFileInput" type="file" accept="image/png,image/jpeg,image/webp" class="sr-only" />
+            </label>
+
+            <div id="bgToolMeta" class="bg-tool-meta hidden"></div>
+
+            <div class="bg-tol-row">
+              <div class="slider-meta">
+                <label for="bgToolTolerance">Background Sensitivity</label>
+                <span id="bgToolToleranceVal">38</span>
+              </div>
+              <input id="bgToolTolerance" type="range" min="10" max="120" value="38" class="studio-slider" />
+            </div>
+
+            <div style="display:flex;gap:0.5rem">
+              <button id="bgToolRunBtn" type="button" class="btn-primary" style="flex:1;padding:0.75rem 1rem;font-size:0.88rem" disabled>
+                <span data-icon="sparkles" data-icon-class="icon-sm"></span>
+                Remove Background
+              </button>
+              <button id="bgToolRestoreBtn" type="button" class="btn-secondary" style="padding:0.75rem 0.9rem;font-size:0.84rem" disabled>
+                <span data-icon="rotate-ccw" data-icon-class="icon-sm"></span>
+              </button>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:0.55rem;padding-top:0.75rem;border-top:1px solid var(--border)">
+              <button id="bgToolUseInStudioBtn" type="button" class="btn-whatsapp btn-full" disabled>
+                <span data-icon="shirt" data-icon-class="icon-sm"></span>
+                Use in Custom Studio
+              </button>
+              <button id="bgToolDownloadBtn" type="button" class="btn-secondary btn-full" style="padding:0.7rem 1rem;font-size:0.85rem" disabled>
+                <span data-icon="download" data-icon-class="icon-sm"></span>
+                Download Transparent PNG
               </button>
             </div>
           </div>
@@ -815,7 +902,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
   const supabaseUrl = 'https://cuxvxgllpteaqxqcfyrj.supabase.co';
-  const supabaseKey = 'sb_publishable__hRZ0P69Buo8Dkl0RqFIYQ_xvl4PiKo';
+  const supabaseKey = 'YOUR_PUBLISHABLE_KEY';
   const supabase = supabase_js.createClient(supabaseUrl, supabaseKey);
 </script>
 </body>
